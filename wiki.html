@@ -26,7 +26,7 @@
                 <input type="text" id="search-name" placeholder="Search Dynastyballs">
             </div>
             <select id="search-group">
-                <option value="Any">Any group</option>
+                <option value="Any">Any Type</option>
                 <option value="Heavenly">Heavenly</option>
                 <option value="Mythical">Mythical</option>
                 <option value="Legendary">Legendary</option>
@@ -34,6 +34,7 @@
                 <option value="Rare">Rare</option>
                 <option value="Common">Common</option>
             </select>
+            <button class="btn-search" id="btn-search" onclick="applyFilters()">Search</button>
             <button class="btn-clear" onclick="clearFilters()">Clear</button>
         </div>
 
@@ -46,9 +47,10 @@
 
             <!--
             PLANTILLA PARA AGREGAR UNA BOLA NUEVA (copia y pega):
-            La imagen de spawn se pone UNA sola vez, en el <img src="...">.
-            Esa misma URL se usa automaticamente en la vista de detalle (Spawn Artwork).
-            Solo la imagen de la carta (data-card-img) va aparte.
+            - La imagen de spawn se pone UNA sola vez, en el <img src="...">.
+            - data-card-img es la imagen de la carta (va aparte).
+            - data-group es el Type (Common, Rare, Epic, Legendary, Mythical, Heavenly).
+            - Perks: hasta 3. Si dejas una vacia ("") no se muestra.
 
             <div class="ball-card"
                 data-name="Nombre"
@@ -57,7 +59,14 @@
                 data-regime="Monarchy"
                 data-hp="1000"
                 data-atk="800"
-                data-ability="Titulo! Descripcion de la habilidad."
+                data-ultimate-name="Nombre de la Ultimate"
+                data-ultimate-desc="Descripcion de la Ultimate."
+                data-perk1-name="Nombre perk 1"
+                data-perk1-desc="Descripcion perk 1"
+                data-perk2-name="Nombre perk 2"
+                data-perk2-desc="Descripcion perk 2"
+                data-perk3-name="Nombre perk 3"
+                data-perk3-desc="Descripcion perk 3"
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="URL_DE_IMAGEN_SPAWN" alt="Nombre">
@@ -80,7 +89,14 @@
                 data-regime="Sultanate" 
                 data-hp="3050" 
                 data-atk="1820" 
-                data-ability="Ottoman Might! Boosts attack stats by +25%."
+                data-ultimate-name="Ottoman Might"
+                data-ultimate-desc="Boosts attack stats by +25%."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/BQm4Bxzv/173-sin-titulo-20260904164751.png" alt="Greater Ottoman Empire">
@@ -102,7 +118,14 @@
                 data-regime="Monarchy" 
                 data-hp="3000" 
                 data-atk="1800" 
-                data-ability="Pax Romana! Fortifies legionary ranks for a +20% HP boost."
+                data-ultimate-name="Pax Romana"
+                data-ultimate-desc="Fortifies legionary ranks for a +20% HP boost."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/Px4ZHbnH/imagen-2026-08-12-065904254.png" alt="Roman Empire">
@@ -123,7 +146,14 @@
                 data-regime="Monarchy" 
                 data-hp="3000" 
                 data-atk="1800" 
-                data-ability="Rule Britannia Gains an aggressive +20% attack bonus when fighting oceanic or island territories, while slightly improving team turn speed."
+                data-ultimate-name="Rule Britannia"
+                data-ultimate-desc="Gains an aggressive +20% attack bonus when fighting oceanic or island territories, while slightly improving team turn speed."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/SsDX3ycX/imagen-2026-08-12-065953935.png" alt="British Empire">
@@ -144,7 +174,14 @@
                 data-regime="Mongol Khanate" 
                 data-hp="2990" 
                 data-atk="1785" 
-                data-ability="Nomadic Horde Launches an aggressive cavalry sweep right at the start of battle, dealing +25% extra damage on the first round."
+                data-ultimate-name="Nomadic Horde"
+                data-ultimate-desc="Launches an aggressive cavalry sweep right at the start of battle, dealing +25% extra damage on the first round."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/GhQXhYdn/imagen-2026-08-12-072520610.png" alt="Mongol Empire">
@@ -166,7 +203,14 @@
                 data-regime="Caliphate" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/FRWBTdzy/imagen-2026-09-10-173743172.png" alt="Umayyad Caliphate">
@@ -187,7 +231,14 @@
                 data-regime="Caliphate" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/138DhNzy/imagen-2026-08-12-072733310.png" alt="Tang Dynasty">
@@ -208,7 +259,14 @@
                 data-regime="Chinese Dynasty" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/NFN2Zgqz/imagen-2026-08-12-072826511.png" alt="Qin Dynasty">
@@ -229,7 +287,14 @@
                 data-regime="Monarchy" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/G2dB2Bb8/imagen-2026-08-12-072920704.png" alt="Spanish Empire">
@@ -250,7 +315,14 @@
                 data-regime="Monarchy" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/652QBVCP/imagen-2026-08-12-073107172.png" alt="Russian Empire">
@@ -271,7 +343,14 @@
                 data-regime="Monarchy" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/PfctVL0c/7223A8D8-2DFB-4197-A784-C1C8F33D14B5.png" alt="Napoleonic France">
@@ -292,7 +371,14 @@
                 data-regime="Holy Roman Empire" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/QdFRVQVj/imagen-2026-08-22-192356431.png" alt="Holy Roman Empire">
@@ -313,7 +399,14 @@
                 data-regime="Chinese Dynasty" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/NMZjX5cJ/image.png" alt="Han Dynasty">
@@ -334,7 +427,14 @@
                 data-regime="Caliphate" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/8CwBLm8F/imagen-2026-09-11-023918587.png" alt="Abbasid Caliphate">
@@ -355,7 +455,14 @@
     data-regime="Monarchy"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/xCN09nzt/imagen-2026-08-12-073502647.png" alt="German Empire">
@@ -376,7 +483,14 @@
     data-regime="Monarchy"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/V6tc34y8/Macedon-Empire.png" alt="Macedonian Empire">
@@ -397,7 +511,14 @@
     data-regime="Monarchy"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/0j5cp207/imagen-2026-08-12-073918016.png" alt="Carolingian Empire">
@@ -418,7 +539,14 @@
     data-regime="Caliphate"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/pTRNW7bq/nt-zs-AENx-RBc-PBLvcg.png" alt="Rashidun Caliphate">
@@ -439,7 +567,14 @@
     data-regime="Sultanate"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/sDzh1MxV/imagen-2026-09-12-012224075.png" alt="Seljuk Empire">
@@ -460,7 +595,14 @@
     data-regime="Monarchy"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/hG7wjj2t/Western-Roman-Empire-Spawnart-Latindex.png" alt="Western Roman Empire">
@@ -481,7 +623,14 @@
                 data-regime="Sultanate" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/NMBJ8mGp/Ottoman-Empire.png" alt="Ottoman Empire">
@@ -502,7 +651,14 @@
     data-regime="Shogunate"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/wMvnkqTL/imagen-2026-09-12-012816446.png" alt="Kamakura Shogunate">
@@ -523,7 +679,14 @@
     data-regime="Monarchy"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/bNSBYFGr/imagen-2026-09-12-013045520.png" alt="Kingdom Of Prussia">
@@ -544,7 +707,14 @@
     data-regime="Royal Union"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/mDFmZPkB/imagen-2026-09-12-013653838.png" alt="Polish-Lithuanian Commonwealth">
@@ -565,7 +735,14 @@
     data-regime="Monarchy"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/26nqYL4S/imagen-2026-08-22-193840871.png" alt="Japanese Empire">
@@ -586,7 +763,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/1XsDxXNp/imagen-2026-09-12-014040984.png" alt="Joseon Dynasty">
@@ -607,7 +791,14 @@
     data-regime="Persia"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/ZKcxSGZj/imagen-2026-09-12-044610041.png" alt="Kayar Dynasty">
@@ -628,7 +819,14 @@
     data-regime="Shogunate"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/rszMp63m/imagen-2026-09-12-045243958.png" alt="Tokugawa Shogunate">
@@ -649,7 +847,14 @@
     data-regime="Royal Union"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/7PGw24b3/imagen-2026-09-12-054317908.png" alt="Austro-Hungarian Empire">
@@ -671,7 +876,14 @@
     data-regime="Persia"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/fR3c4Jb9/Achaemenid-Empire.png" alt="Achaemenid Empire">
@@ -692,7 +904,14 @@
     data-regime="Persia"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/Z5HD9nNN/safavid-empire.png" alt="Safavid Persia">
@@ -713,7 +932,14 @@
                 data-regime="Monarchy" 
                 data-hp="1600" 
                 data-atk="1200" 
-                data-ability="Remove Greek! Deals x2 damage on Greek states."
+                data-ultimate-name="Remove Greek"
+                data-ultimate-desc="Deals x2 damage on Greek states."
+                data-perk1-name=""
+                data-perk1-desc=""
+                data-perk2-name=""
+                data-perk2-desc=""
+                data-perk3-name=""
+                data-perk3-desc=""
                 onclick="openDetail(this)">
                 <div class="img-box">
                     <img src="https://i.postimg.cc/5tsbwNBW/imagen-2026-09-12-055955957.png" alt="Byzantine Empire">
@@ -734,7 +960,14 @@
     data-regime="Persia"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/d1733Tz5/imagen-2026-09-12-060134548.png" alt="Austrian Empire">
@@ -755,7 +988,14 @@
     data-regime="Persia"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/8PTGn6tx/63-sin-titulo-20260704153330.png" alt="Great Yuan">
@@ -776,7 +1016,14 @@
     data-regime="Persia"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/bv9Hg4J9/image.png" alt="Sassanid Empire">
@@ -797,7 +1044,14 @@
     data-regime="Sultanate"
     data-hp="1400"
     data-atk="1150"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/pLYFMzHh/imagen-2026-09-12-061344301.png" alt="Mamluk Sultanate">
@@ -818,7 +1072,14 @@
     data-regime="Nordic"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/8zBy5ZWT/Kalmar-Union.png" alt="Kalmar Union">
@@ -839,7 +1100,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/6qrZ0mtg/imagen-2026-09-12-062054107.png" alt="Mughal Empire">
@@ -860,7 +1128,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/CxPqmDpq/imagen-2026-09-12-062155930.png" alt="Kingdom of Italy">
@@ -881,7 +1156,14 @@
     data-regime="Persia"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/Y027ndFV/imagen-2026-09-12-094026689.png" alt="Timurid Empire">
@@ -902,7 +1184,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/bv5rDDZF/imagen-2026-09-12-124838678.png" alt="Hunnic Empire">
@@ -923,7 +1212,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/nzvxFCBX/imagen-2026-09-12-125026531.png" alt="First French Colonial Empire">
@@ -944,7 +1240,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/y8Jw6DCf/imagen-2026-09-12-125154421.png" alt="Seleucid Empire">
@@ -965,7 +1268,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/1XjJbKXn/imagen-2026-09-12-125253001.png" alt="Swedish Empire">
@@ -986,7 +1296,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/0jT7pXrw/imagen-2026-09-12-125424863.png" alt="Mali Empire">
@@ -1007,7 +1324,14 @@
     data-regime="Caliphate"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/kM6YLBWd/imagen-2026-09-12-125619341.png" alt="Fatimid Caliphate">
@@ -1028,7 +1352,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/fbVYk0zk/imagen-2026-09-12-125936633.png" alt="Zhou Dynasty">
@@ -1049,7 +1380,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/kGFPP4L7/imagen-2026-09-12-142237531.png" alt="Tsardom Of Russia">
@@ -1070,7 +1408,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/pVQwTmc6/imagen-2026-09-12-142501463.png" alt="Aztec Empire">
@@ -1091,7 +1436,14 @@
     data-regime="Mongol Khanate"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/tgVfHJVP/imagen-2026-09-12-142618549.png" alt="Golden Horde">
@@ -1112,7 +1464,14 @@
     data-regime="Persia"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/BbN7C1dq/imagen-2026-09-12-142718771.png" alt="Qajar Dynasty">
@@ -1133,7 +1492,14 @@
     data-regime="Chinese Dynasty"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/YqqKQ7hN/Xia-Dynasty.png" alt="Xia Dynasty">
@@ -1154,7 +1520,14 @@
     data-regime="Chinese Dynasty"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/mgJvxF8Z/imagen-2026-09-12-174448496.png" alt="Wu Dynasty">
@@ -1175,7 +1548,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/RZ6YTZ9G/Untitled732-20250417115452.png" alt="Serbian Empire">
@@ -1196,7 +1576,14 @@
     data-regime="Chinese Dynasty"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/L6hQH8Jb/Jurchen-Jin.png" alt="Jinn Dynasty">
@@ -1217,7 +1604,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/851wxp8x/Goguryeo.png" alt="Goguryeo Dynasty">
@@ -1238,7 +1632,14 @@
     data-regime="Régimen / Imperio"
     data-hp="1000"
     data-atk="800"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/KvdfxrSK/Kingdom-of-Greecebal-Made-By-Taha-Banoglu.png" alt="Kingdom of Greece">
@@ -1259,7 +1660,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/FzgVFwjZ/imagen-2026-09-12-194858929.png" alt="Merovingian dynasty">
@@ -1281,7 +1689,14 @@
     data-regime="Monarchy"
     data-hp="1200"
     data-atk="1000"
-    data-ability="Descripción de la habilidad aquí."
+    data-ultimate-name="Nombre de la habilidad"
+    data-ultimate-desc="Descripción de la habilidad aquí."
+    data-perk1-name=""
+    data-perk1-desc=""
+    data-perk2-name=""
+    data-perk2-desc=""
+    data-perk3-name=""
+    data-perk3-desc=""
     onclick="openDetail(this)">
     <div class="img-box">
         <img src="https://i.postimg.cc/d1yB9Vhm/imagen-2026-09-13-101658694.png" alt="Angevin Empire">
@@ -1342,7 +1757,7 @@
                         <span class="info-value" id="detail-regime">-</span>
                     </div>
                     <div class="info-row">
-                        <span class="info-label">GROUP</span>
+                        <span class="info-label">TYPE</span>
                         <span class="info-value" id="detail-group">-</span>
                     </div>
                     <div class="info-row">
@@ -1350,11 +1765,15 @@
                         <span class="info-value">HP <span id="detail-hp">0</span> • ATK <span id="detail-atk">0</span></span>
                     </div>
                     <div class="info-row ability-row">
-                        <span class="info-label">ABILITY</span>
+                        <span class="info-label">ULTIMATE ABILITY</span>
                         <div class="info-value ability-content">
                             <div class="ability-title" id="detail-ability-title">-</div>
                             <div class="ability-desc" id="detail-ability-desc">-</div>
                         </div>
+                    </div>
+                    <div class="info-row ability-row">
+                        <span class="info-label">PERKS</span>
+                        <div class="info-value ability-content" id="detail-perks"></div>
                     </div>
                 </div>
             </div>
