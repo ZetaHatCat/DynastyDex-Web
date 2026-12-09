@@ -26,40 +26,6 @@ body {
 
 a { text-decoration: none; color: inherit; }
 
-/* PETALOS DE SAKURA (solo CSS) */
-body::before,
-body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background-repeat: repeat;
-}
-body::before {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><path d='M30 20c10-14 26-6 22 8-4 12-16 16-22 8-5-6-5-11 0-16z' fill='%23f8bbd0' fill-opacity='0.55'/><path d='M170 130c9-12 24-5 20 8-4 11-15 14-20 7-5-6-4-10 0-15z' fill='%23f48fb1' fill-opacity='0.45'/><path d='M100 210c8-10 21-4 18 7-3 10-13 12-18 6-4-5-3-9 0-13z' fill='%23fce4ec' fill-opacity='0.5'/></svg>");
-    background-size: 260px 260px;
-    animation: petals-fall-a 22s linear infinite;
-}
-body::after {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='380' height='380'><path d='M60 70c10-13 25-6 21 8-4 11-15 14-21 7-4-6-4-10 0-15z' fill='%23f8bbd0' fill-opacity='0.4'/><path d='M280 250c9-12 23-5 19 8-4 10-14 13-19 7-5-6-4-10 0-15z' fill='%23f48fb1' fill-opacity='0.35'/></svg>");
-    background-size: 380px 380px;
-    animation: petals-fall-b 34s linear infinite;
-}
-@keyframes petals-fall-a {
-    from { background-position: 0 0; }
-    to   { background-position: -130px 260px; }
-}
-@keyframes petals-fall-b {
-    from { background-position: 0 0; }
-    to   { background-position: 190px 380px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    body::before, body::after { animation: none; }
-}
-
-body > * { position: relative; z-index: 1; }
-
 /* NAVBAR */
 .navbar {
     display: flex;
@@ -227,6 +193,19 @@ body > * { position: relative; z-index: 1; }
 #search-group:focus { border-color: var(--accent-color); }
 #search-group option { background-color: var(--panel-dark); color: var(--text-main); }
 
+.btn-search {
+    padding: 0 26px;
+    background-color: var(--accent-color);
+    border: none;
+    border-radius: 10px;
+    color: #2a0f1a;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+.btn-search:hover { background-color: #f8a8c3; transform: translateY(-1px); }
+
 .btn-clear {
     padding: 0 22px;
     background-color: var(--panel-dark);
@@ -269,6 +248,7 @@ body > * { position: relative; z-index: 1; }
     .wiki-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .wiki-header { flex-wrap: wrap; }
     .search-box { flex-basis: 100%; }
+    .btn-search, .btn-clear { min-height: 46px; }
     #search-group { flex: 1; min-height: 46px; }
     .navbar { padding: 12px 14px; }
     .btn-discord { padding: 8px 12px; font-size: 13px; }
@@ -411,16 +391,30 @@ body > * { position: relative; z-index: 1; }
 .info-table { display: flex; flex-direction: column; border-top: 1px solid var(--border-color); }
 .info-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-color); font-size: 15px; }
 
-.info-label { color: var(--text-muted); font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; min-width: 150px; }
+.info-label { flex-shrink: 0; color: var(--text-muted); font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; min-width: 150px; }
 .info-value { color: #ffffff; text-align: right; font-size: 15px; }
 
 .info-value.link-style { color: var(--accent-color); cursor: pointer; }
 .info-value.link-style:hover { text-decoration: underline; }
 
-.ability-row { align-items: flex-start; }
+.ability-row { align-items: flex-start; gap: 20px; }
 .ability-content { text-align: left; flex-grow: 1; }
-.ability-title { font-weight: 700; color: #ffffff; margin-bottom: 6px; font-size: 15px; }
-.ability-desc { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+
+.ability-title {
+    font-weight: 800;
+    color: var(--accent-color);
+    font-size: 16px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+.ability-desc { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+.perk-item { margin-bottom: 16px; }
+.perk-item:last-child { margin-bottom: 0; }
+.perk-name { font-weight: 700; color: var(--accent-color); font-size: 15px; margin-bottom: 4px; }
+.perk-desc { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+.perk-empty { color: var(--text-muted); }
 
 .color-common { color: #3b82f6 !important; }
 .color-rare { color: #ef4444 !important; }
