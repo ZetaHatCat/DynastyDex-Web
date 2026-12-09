@@ -65,10 +65,8 @@ function openDetail(element) {
     const hp = element.getAttribute('data-hp');
     const atk = element.getAttribute('data-atk');
 
-    const fullAbility = element.getAttribute('data-ability');
-    const splitIndex = fullAbility ? fullAbility.indexOf('!') : -1;
-    const abilityTitle = splitIndex !== -1 ? fullAbility.substring(0, splitIndex + 1) : (fullAbility || 'Ability');
-    const abilityDesc = splitIndex !== -1 ? fullAbility.substring(splitIndex + 1).trim() : '';
+    const abilityTitle = element.getAttribute('data-ultimate-name') || '-';
+    const abilityDesc = element.getAttribute('data-ultimate-desc') || '-';
 
     const detailTitle = document.getElementById('detail-title');
     const detailGroup = document.getElementById('detail-group');
@@ -88,6 +86,34 @@ function openDetail(element) {
     document.getElementById('detail-ability-title').innerText = abilityTitle;
     document.getElementById('detail-ability-desc').innerText = abilityDesc;
 
+    // Perks (hasta 3). Las vacias no se muestran.
+    const perksBox = document.getElementById('detail-perks');
+    perksBox.innerHTML = '';
+    let perkCount = 0;
+    for (let n = 1; n <= 3; n++) {
+        const pName = (element.getAttribute('data-perk' + n + '-name') || '').trim();
+        const pDesc = (element.getAttribute('data-perk' + n + '-desc') || '').trim();
+        if (!pName && !pDesc) continue;
+        const item = document.createElement('div');
+        item.className = 'perk-item';
+        const nameEl = document.createElement('div');
+        nameEl.className = 'perk-name';
+        nameEl.textContent = pName || 'Perk ' + n;
+        const descEl = document.createElement('div');
+        descEl.className = 'perk-desc';
+        descEl.textContent = pDesc;
+        item.appendChild(nameEl);
+        item.appendChild(descEl);
+        perksBox.appendChild(item);
+        perkCount++;
+    }
+    if (perkCount === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'perk-empty';
+        empty.textContent = '-';
+        perksBox.appendChild(empty);
+    }
+
     window.scrollTo(0, 0);
 }
 
@@ -96,9 +122,19 @@ function closeDetail() {
     document.getElementById('wiki-main').style.display = 'block';
 }
 
-// Filtro en vivo + contador inicial
+// Search: boton, tecla Enter (en el buscador y en el selector) y cambio de Type
 document.addEventListener('DOMContentLoaded', function () {
-    document.getElementById('search-name').addEventListener('input', applyFilters);
-    document.getElementById('search-group').addEventListener('change', applyFilters);
+    const input = document.getElementById('search-name');
+    const select = document.getElementById('search-group');
+
+    function onEnter(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            applyFilters();
+        }
+    }
+    input.addEventListener('keydown', onEnter);
+    select.addEventListener('keydown', onEnter);
+    select.addEventListener('change', applyFilters);
     applyFilters();
 });
